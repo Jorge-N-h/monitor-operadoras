@@ -1,0 +1,107 @@
+{
+  "settings": {
+    "user_agent": "Mozilla/5.0 (compatible; MonitorOperadoras/1.0; +https://github.com/)",
+    "timeout_seconds": 20,
+    "max_workers": 16,
+    "request_delay_seconds": 0.05,
+    "max_diff_lines_per_page": 25,
+    "max_changes_in_email": 50,
+    "state_db_path": "data/state.db",
+    "urls_export_json": "data/urls_registradas.json",
+    "urls_export_csv": "data/urls_registradas.csv",
+    "report_html_path": "data/ultimo_informe.html",
+    "report_md_path": "data/ultimo_informe.md"
+  },
+  "operators": [
+    {
+      "id": "movistar",
+      "name": "Movistar",
+      "enabled": true,
+      "seed_urls": [
+        "https://www.movistar.es/"
+      ],
+      "sitemaps": [
+        "https://www.movistar.es/sitemap.xml"
+      ]
+    },
+    {
+      "id": "vodafone",
+      "name": "Vodafone",
+      "enabled": true,
+      "seed_urls": [
+        "https://www.vodafone.es/c/particulares/es/"
+      ],
+      "sitemaps": [
+        "https://www.vodafone.es/c/sitemap-index.xml"
+      ]
+    },
+    {
+      "id": "o2",
+      "name": "O2",
+      "enabled": false,
+      "disabled_reason": "HTTP 405 - Protegida por CAPTCHA de AWS WAF (verificación humana). Revisar manualmente.",
+      "seed_urls": [
+        "https://o2online.es/"
+      ],
+      "sitemaps": []
+    },
+    {
+      "id": "yoigo",
+      "name": "Yoigo",
+      "enabled": true,
+      "seed_urls": [
+        "https://www.yoigo.com/"
+      ],
+      "sitemaps": [
+        "https://www.yoigo.com/sitemap.xml",
+        "https://www.yoigo.com/ayuda/sitemap.xml",
+        "https://www.yoigo.com/novedades/sitemap.xml"
+      ]
+    },
+    {
+      "id": "adamo",
+      "name": "Adamo",
+      "enabled": true,
+      "seed_urls": [
+        "https://adamo.es/es/tv"
+      ],
+      "sitemaps": [
+        "https://adamo.es/sitemap.xml"
+      ]
+    },
+    {
+      "id": "finetwork",
+      "name": "Finetwork",
+      "enabled": true,
+      "seed_urls": [
+        "https://www.finetwork.com/"
+      ],
+      "sitemaps": [
+        "https://www.finetwork.com/sitemap.xml"
+      ]
+    },
+    {
+      "id": "avatel",
+      "name": "Avatel",
+      "enabled": true,
+      "seed_urls": [
+        "https://avatel.es/fibra-y-movil/"
+      ],
+      "sitemaps": [
+        "https://avatel.es/sitemap_index.xml"
+      ]
+    },
+    {
+      "id": "lowi",
+      "name": "Lowi",
+      "enabled": true,
+      "seed_urls": [
+        "https://www.lowi.es/"
+      ],
+      "sitemaps": [
+        "https://www.lowi.es/sitemap.xml",
+        "https://www.lowi.es/blog/sitemap_index.xml"
+      ]
+    }
+  ]
+}

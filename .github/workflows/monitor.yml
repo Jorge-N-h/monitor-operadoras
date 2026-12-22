@@ -1,0 +1,70 @@
+name: Monitor de Operadoras (cada 4 horas)
+
+on:
+  schedule:
+    # Se ejecuta cada 4 horas (00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC)
+    - cron: "0 */4 * * *"
+  # Permite lanzarlo manualmente con un botón en GitHub
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "Qué ejecutar: full (todo), roaming (rápido) o test-email (probar correo)"
+        required: false
+        default: "full"
+        type: choice
+        options:
+          - full
+          - roaming
+          - test-email
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Recuperar estado anterior (base de datos)
+        if: ${{ inputs.modo != 'test-email' }}
+        uses: actions/cache@v4
+        with:
+          path: data/state.db
+          key: monitor-state-${{ github.run_id }}
+          restore-keys: |
+            monitor-state-
+
+      - name: Ejecutar monitor o prueba de correo
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM || secrets.SMTP_USER }}
+        run: |
+          if [ "${{ inputs.modo }}" = "test-email" ]; then
+            python3 monitor.py --test-email
+          elif [ "${{ inputs.modo }}" = "roaming" ]; then
+            python3 monitor.py --mode check --category roaming --send-email
+          else
+            python3 monitor.py --mode full --send-email
+          fi
+
+      - name: Guardar último informe y lista de URLs
+        if: always() && inputs.modo != 'test-email'
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes-operadoras-${{ github.run_number }}
+          path: |
+            data/urls_registradas.csv
+            data/urls_registradas.json
+            data/ultimo_informe.html
+            data/ultimo_informe.md
+          retention-days: 14
